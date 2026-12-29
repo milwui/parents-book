@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>История вашей любви — от Милены</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Фоновые украшения -->
+    <div id="snow" aria-hidden="true"></div>
+    <div id="sparkles" aria-hidden="true"></div>
+    <div class="ambient-light"></div>
+
+    <!-- Фоновая музыка -->
+    <audio id="music" loop preload="auto">
+        <source src="music/melody.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Управление музыкой -->
+    <button id="musicButton" class="music-button"
+            aria-label="Включить или выключить музыку">
+        ♫
+    </button>
+
+    <!-- ПРИВЕТСТВЕННЫЙ ЭКРАН -->
+
+    <section id="welcome" class="screen active">
+
+        <div class="welcome-card">
+
+            <div class="ornament">✧ ❦ ✧</div>
+
+            <div class="gift-label">
+                НОВОГОДНИЙ ПОДАРОК · 2027
+            </div>
+
+            <div class="welcome-hearts">
+                ♡ ♡ ♡
+            </div>
+
+            <h1>Моим самым<br>родным людям</h1>
+
+            <div class="gold-line"></div>
+
+            <p class="subtitle">
+                Два человека.<br>
+                Одна любовь.<br>
+                Целая история.
+            </p>
+
+            <button id="openStory" class="gold-button">
+                Открыть вашу историю ♡
+            </button>
+
+            <p class="signature">
+                Создано с любовью<br>
+                вашей дочерью Миленой
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ПИСЬМО ПЕРЕД ПРОЧТЕНИЕМ -->
+
+    <section id="intro" class="screen" hidden>
+
+        <div class="envelope" aria-hidden="true">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">♡</div>
+        </div>
+
+        <article class="letter">
+
+            <div class="letter-ornament">❦</div>
+
+            <h2>Прежде чем вы начнёте читать...</h2>
+
+            <div class="gold-line"></div>
+
+            <p class="letter-greeting">
+                Мои дорогие мама и папа!
+            </p>
+
+            <p>
+                Я очень долго старалась создать для вас
+                что-то особенное. Что-то, что нельзя
+                купить в магазине и что останется
+                с вами на долгие годы.
+            </p>
+
+            <p>
+                В некоторых главах вы встретите наши
+                настоящие фотографии, а в других —
+                иллюстрации, созданные по моим
+                детским воспоминаниям.
+            </p>
+
+            <p>
+                К сожалению, не все фотографии
+                сохранились, поэтому некоторые
+                моменты я постаралась воссоздать
+                с помощью нейросети.
+                Где-то вы можете быть не совсем
+                похожи на себя, и я заранее
+                прошу прощения за это.
+            </p>
+
+            <p>
+                Я старалась как могла, чтобы передать
+                атмосферу тех дней, наши эмоции
+                и тепло нашей семьи.
+            </p>
+
+            <p>
+                Пусть не каждое изображение получилось
+                идеальным, но каждое слово в этой
+                книге написано от чистого сердца.
+            </p>
+
+            <p class="important-text">
+                И самое главное — вся любовь
+                в этой книге настоящая.
+            </p>
+
+            <p class="letter-ending">
+                Приятного путешествия
+                по нашим воспоминаниям.
+            </p>
+
+            <p class="letter-signature">
+                Ваша Милена ♡
+            </p>
+
+            <button id="startReading" class="gold-button">
+                Начать читать книгу →
+            </button>
+
+        </article>
+
+    </section>
+
+    <!-- САМА КНИГА -->
+
+    <section id="reader" class="screen" hidden>
+
+        <header class="reader-header">
+
+            <button id="home" class="small-button">
+                ⌂ Главная
+            </button>
+
+            <div class="book-name">
+                История вашей любви
+            </div>
+
+            <button id="contents" class="small-button">
+                ☰ Оглавление
+            </button>
+
+        </header>
+
+        <div class="book-decoration">
+            ❦
+        </div>
+
+        <main id="book" class="book">
+
+            <div id="leftPage" class="page">
+                <img id="leftImage"
+                     src="images/cover.png"
+                     alt="Страница книги">
+            </div>
+
+            <div id="rightPage" class="page" hidden>
+                <img id="rightImage"
+                     alt="Следующая страница книги">
+            </div>
+
+        </main>
+
+        <!-- Кнопки перелистывания -->
+
+        <nav class="navigation">
+
+            <button id="prev" class="nav-button">
+                ← Назад
+            </button>
+
+            <div id="pageNumber" class="page-number">
+                1 / 19
+            </div>
+
+            <button id="next" class="nav-button">
+                Далее →
+            </button>
+
+        </nav>
+
+        <div class="reading-progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <p class="reader-footer">
+            Каждая страница — частичка моей любви ♡
+        </p>
+
+    </section>
+
+    <!-- ОГЛАВЛЕНИЕ -->
+
+    <div id="contentsModal" class="modal"
+         role="dialog" aria-modal="true"
+         aria-labelledby="contentsTitle" hidden>
+
+        <div class="contents-card">
+
+            <button id="closeContents"
+                    class="close-button"
+                    aria-label="Закрыть оглавление">
+                ×
+            </button>
+
+            <div class="ornament">❦</div>
+
+            <h2 id="contentsTitle">Оглавление</h2>
+
+            <div class="gold-line"></div>
+
+            <div id="contentsList"></div>
+
+        </div>
+
+    </div>
+
+    <!-- ФИНАЛЬНЫЙ ЭКРАН -->
+
+    <section id="final" class="screen" hidden>
+
+        <div id="heartParticles"
+             aria-hidden="true"></div>
+
+        <div class="final-card">
+
+            <div class="final-hearts">
+                <span>♡</span>
+                <span>♡</span>
+                <span>♡</span>
+            </div>
+
+            <div class="ornament">
+                ✧ ❦ ✧
+            </div>
+
+            <h1>
+                У каждой любви<br>
+                есть своя история.
+            </h1>
+
+            <p class="final-subtitle">
+                А я — самое маленькое<br>
+                продолжение вашей.
+            </p>
+
+            <div class="gold-line"></div>
+
+            <p class="final-thanks">
+                Спасибо, что вы есть у меня.
+            </p>
+
+            <h2 class="love-title">
+                Я сама любовь.
+            </h2>
+
+            <h2 class="new-year">
+                С Новым 2027 годом!
+            </h2>
+
+            <p class="final-signature">
+                Навсегда ваша Милена ♡
+            </p>
+
+            <button id="restart" class="gold-button">
+                Перечитать нашу историю
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
